@@ -233,8 +233,6 @@ fn button_input(
     mut commands: Commands,
 ) {
     if keyboard.just_pressed(KeyCode::Escape) {
-        cursor_options.visible = true;
-        cursor_options.grab_mode = CursorGrabMode::None;
         commands.trigger(UnFullscreen);
     }
     if keyboard.just_pressed(KeyCode::F11) {
@@ -281,6 +279,12 @@ fn toggle_fullscreen(
     };
 }
 
-fn un_fullscreen(_on: On<UnFullscreen>, mut window: Single<&mut Window, With<PrimaryWindow>>) {
+fn un_fullscreen(
+    _on: On<UnFullscreen>,
+    mut window: Single<&mut Window, With<PrimaryWindow>>,
+    mut cursor_options: Single<&mut CursorOptions>,
+) {
     window.mode = WindowMode::Windowed;
+    cursor_options.visible = true;
+    cursor_options.grab_mode = CursorGrabMode::None;
 }
